@@ -1,25 +1,26 @@
 function App() {
-  const course = "Half Stack application development";
-
-  const parts = [
-    {name: "Fundamentals of React", exercises: 10},
-    {name: "Using props to pass data", exercises: 7},
-    {name: "State of a component", exercises: 14}
-  ];
+  const course = {
+    name: "Half Stack application development",
+    parts: [
+      {name: "Fundamentals of React", exercises: 10},
+      {name: "Using props to pass data", exercises: 7},
+      {name: "State of a component", exercises: 14}
+    ]
+  };
 
   return (
     <div>
       <Header course={course}/>
-      <Content parts={parts}/>
-      <Total parts={parts}/>
+      <Content parts={course.parts}/>
+      <Total parts={course.parts}/>
     </div>
   );
 }
 
-function Header(props) {
+function Header(p) {
   return (
   <div>
-    <h1>{props.course}</h1>
+    <h1>{p.course.name}</h1>
   </div>
   );
 }
@@ -37,7 +38,7 @@ function Content(p) {
 }
 
 function Total(p) {
-  const total = p.parts.map(p => p.exercises).reduce((e, v) => e + v, 0);
+  const total = p.parts.map(pa => pa.exercises).reduce((e, v) => e + v, 0);
 
   return (
   <div>
