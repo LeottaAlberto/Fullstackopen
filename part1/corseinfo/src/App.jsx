@@ -31,9 +31,9 @@ function Header(props) {
 function Content(props) {
   return (
   <div>
-    <p>{props.part1.txt} {props.part1.ex}</p>
-    <p>{props.part2.txt} {props.part2.ex}</p>
-    <p>{props.part3.txt} {props.part3.ex}</p>
+    <Part txt={props.part1.txt} ex={props.part1.ex}/>
+    <Part txt={props.part2.txt} ex={props.part2.ex}/>
+    <Part txt={props.part3.txt} ex={props.part3.ex}/>
   </div>
   );
 }
@@ -43,6 +43,14 @@ function Total(props) {
   <div>
     <p>Number of exercises {props.ex1 + props.ex2 + props.ex3} </p>
   </div>
+  );
+}
+
+function Part(props) {
+  return (
+    <div>
+      <p>{props.txt} {props.ex}</p>
+    </div>
   );
 }
 
