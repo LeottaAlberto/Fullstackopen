@@ -1,21 +1,15 @@
 function App() {
   const course = "Half Stack application development";
-  const part1 = "Fundamentals of React";
-  const exercises1 = 10;
-  const part2 = "Using props to pass data";
-  const exercises2 = 7;
-  const part3 = "State of a component";
-  const exercises3 = 14;
+
+  const part1 = {name: "Fundamentals of React", exercises: 10};
+  const part2 = {name: "Using props to pass data", exercises: 7};
+  const part3 = {name: "State of a component", exercises: 14};
 
   return (
     <div>
       <Header course={course}/>
-      <Content 
-        part1={{txt: part1, ex: exercises1}}
-        part2={{txt: part2, ex: exercises2}}
-        part3={{txt: part3, ex: exercises3}} 
-      />
-      <Total ex1={exercises1} ex2={exercises2} ex3={exercises3}/>
+      <Content part1={part1} part2={part2} part3={part3}/>
+      <Total ex1={part1.exercises} ex2={part2.exercises} ex3={part3.exercises}/>
     </div>
   );
 }
@@ -28,12 +22,13 @@ function Header(props) {
   );
 }
 
-function Content(props) {
+function Content(p) {
+
   return (
   <div>
-    <Part txt={props.part1.txt} ex={props.part1.ex}/>
-    <Part txt={props.part2.txt} ex={props.part2.ex}/>
-    <Part txt={props.part3.txt} ex={props.part3.ex}/>
+    <Part name={p.part1.name} exercises={p.part1.exercises}/>
+    <Part name={p.part2.name} exercises={p.part2.exercises}/>
+    <Part name={p.part3.name} exercises={p.part3.exercises}/>
   </div>
   );
 }
@@ -46,10 +41,10 @@ function Total(props) {
   );
 }
 
-function Part(props) {
+function Part(p) {
   return (
     <div>
-      <p>{props.txt} {props.ex}</p>
+      <p>{p.name} {p.exercises}</p>
     </div>
   );
 }
