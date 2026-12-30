@@ -13,10 +13,13 @@ function App() {
   ]
    
   const [selected, setSelected] = useState(0)
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
 
   return (
     <>
-      <div>{anecdotes[selected]}</div>
+      <Display text={anecdotes[selected]}/>
+      <Display text={`Has ${getVotes(selected, votes)} votes`}/>
+      <Button name={"Vote"} onClick={() => handlerAddVote(selected, votes, setVotes)}/>
       <Button 
         name={"Next Anecdote"} 
         onClick={() => handlerChangeAnecdotes(setSelected, getRandomNumber(anecdotes.length))}
@@ -29,12 +32,26 @@ function Button({name, onClick}) {
   return (<button onClick={onClick}>{name}</button>);
 }
 
+function Display({text}) {
+  return (<p>{text}</p>);
+}
+
 function handlerChangeAnecdotes(setter, nv) {
   setter(nv)
 }
 
+function handlerAddVote(index, votes, setter) {
+  const c = [...votes];
+  c[index] = c[index] == undefined ? 1 : c[index] + 1;
+  setter(c);  
+}
+
 function getRandomNumber(max, min = 0) {
-  return Math.floor(Math.random() * max) + mn;
+  return Math.floor(Math.random() * max) + min;
+}
+
+function getVotes(index, votes) {
+  return votes[index] == undefined ? 0 : votes[index];
 }
 
 export default App
