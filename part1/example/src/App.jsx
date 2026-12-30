@@ -30,10 +30,36 @@ function App() {
   //    al posto di .push() (che modificherebbe l'array esistente in memoria).
   const [allClicks, setAllClicks] = useState([])
 
+  // 4) Stato per indice selezionato dinamicamente (es. estrazione casuale da un array)
+  const [selectedFriend, setSelectedFriend] = useState(0)
+
+  // 5) Array di contatori inizializzato con zeri (lungo quanto friends):
+  //    Array(n).fill(0) evita "buchi" (sparse array con undefined) quando si aggiorna un indice alto.
+  const [friendVotes, setFriendVotes] = useState(
+    Array(greetingApp.friends.length).fill(0),
+  )
+
   // --- EVENT HANDLER ---
   // Gli event handler sono funzioni passate come riferimento (onClick={handleCounter}),
   // NON invocate subito (onClick={handleCounter()} eseguirebbe la funzione durante il render!).
   const handleCounter = () => setCounter(counter + 1)
+
+  // Parametro di default ES6 (min = 0): evita controlli manuali su undefined.
+  // Nota: in onClick va chiamata dentro la callback (() => pickRandomFriend()), MAI passata
+  // come valore già calcolato al render, altrimenti il numero non cambierebbe a ogni click.
+  const getRandomIndex = (max, min = 0) => Math.floor(Math.random() * (max - min)) + min
+  const handleRandomFriend = () => {
+    setSelectedFriend(getRandomIndex(greetingApp.friends.length))
+  }
+
+  // Aggiornamento immutabile di un singolo elemento di un array in stato:
+  // si crea una copia con lo spread ([...friendVotes]) per ottenere un nuovo riferimento in memoria
+  // che segnali a React il cambiamento e faccia partire il re-render, poi si modifica solo la copia.
+  const handleVoteFriend = () => {
+    const copy = [...friendVotes]
+    copy[selectedFriend] += 1
+    setFriendVotes(copy)
+  }
 
   const handleLeftClick = () => {
     setClicks({ ...clicks, left: clicks.left + 1 })
@@ -107,6 +133,14 @@ function App() {
 
         {/* Conditional rendering incapsulato in un componente dedicato */}
         <ClickHistory allClicks={allClicks} />
+
+        {/* Selezione casuale da un array con calcolo dell'indice al momento del click */}
+        <p>
+          Amico in evidenza: {greetingApp.friends[selectedFriend].name} (voti:{' '}
+          {friendVotes[selectedFriend]}){' '}
+          <ActionButton onClick={handleVoteFriend} label="Vota amico" />{' '}
+          <ActionButton onClick={handleRandomFriend} label="Estrai amico casuale" />
+        </p>
 
         <Footer author={greetingApp.author} />
       </div>
