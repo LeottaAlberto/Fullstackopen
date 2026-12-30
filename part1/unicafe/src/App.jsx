@@ -11,14 +11,8 @@ function App() {
       <Button onClick={() => counterHandler("Good", goodCounter, setGood)} name={"Good"}/>
       <Button onClick={() => counterHandler("Neutral", neutralCounter, setNeutral)} name={"Neutral"}/>
       <Button onClick={() => counterHandler("Bad", badCounter, setBad)} name={"Bad"}/>
-      <Title text="Statistics"/>
-      <DisplayStats text="Good" stat={goodCounter} />
-      <DisplayStats text="Neutral" stat={neutralCounter} />
-      <DisplayStats text="Bad" stat={badCounter} />
-      <DisplayStats text="All" stat={goodCounter+neutralCounter+badCounter} />
-      <DisplayStats text="Average" stat={getAvarage(goodCounter, neutralCounter, badCounter)} />
-      <DisplayStats text="Positive" stat={getPositivePerc(goodCounter, neutralCounter, badCounter)} />
-    </>
+      <Statistics goodC={goodCounter} neutralC={neutralCounter} badC={badCounter}/>
+      </>
   )
 }
 
@@ -38,6 +32,21 @@ function DisplayStats({text, stat}) {
   )
 }
 
+function Statistics({goodC, neutralC, badC}) {
+
+  return (
+    <>
+      <Title text="Statistics"/>
+      <DisplayStats text="Good" stat={goodC} />
+      <DisplayStats text="Neutral" stat={neutralC} />
+      <DisplayStats text="Bad" stat={badC} />
+      <DisplayStats text="All" stat={goodC+neutralC+badC} />
+      <DisplayStats text="Average" stat={getAvarage(goodC, neutralC, badC)} />
+      <DisplayStats text="Positive" stat={getPositivePerc(goodC, neutralC, badC)} />
+    </>
+  )
+}
+
 function counterHandler(name, counter, setter) {
   console.log("Pre " + name +": ", counter);
   const nv = counter+1;
@@ -46,19 +55,19 @@ function counterHandler(name, counter, setter) {
 }
 
 function getAvarage(goodC, neutralC, badC) {
-  if (getTotalCount(goodC, neutralC, badC) == 0)
-    return 0;
-
   const t = getTotalCount(goodC, neutralC, badC);
+
+  if (t == 0)
+    return 0;
 
   return (goodC - badC) / t;
 }
 
 function getPositivePerc(goodC, neutralC, badC) {
-  if (getTotalCount(goodC, neutralC, badC) == 0)
-    return "0%";
-
   const t = getTotalCount(goodC, neutralC, badC);
+
+  if (t == 0)
+    return "0%";
 
   return `${goodC / t * 100}%`;
 }
