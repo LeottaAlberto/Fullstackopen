@@ -26,9 +26,10 @@ function Button({name, onClick}) {
 
 function StatisticLine({text, stat}) {
   return (
-    <div>
-      <p>{text}: {stat}</p>
-    </div>
+    <tr>
+      <td>{text}</td>
+      <td>{stat}</td>
+    </tr>
   )
 }
 
@@ -47,14 +48,28 @@ function Statistics({goodC, neutralC, badC}) {
   return (
     <>
       <Title text="Statistics"/>
-      <StatisticLine text="Good" stat={goodC} />
-      <StatisticLine text="Neutral" stat={neutralC} />
-      <StatisticLine text="Bad" stat={badC} />
-      <StatisticLine text="All" stat={t} />
-      <StatisticLine text="Average" stat={getAvarage(goodC, neutralC, badC)} />
-      <StatisticLine text="Positive" stat={getPositivePerc(goodC, neutralC, badC)} />
+      <table>
+        <thead>
+          <tr>
+            <TableTitleCol title={"Stat Name"}/>
+            <TableTitleCol title={"Stat Value"}/>
+          </tr>
+        </thead>
+        <tbody>
+          <StatisticLine text="Good" stat={goodC} />
+          <StatisticLine text="Neutral" stat={neutralC} />
+          <StatisticLine text="Bad" stat={badC} />
+          <StatisticLine text="All" stat={t} />
+          <StatisticLine text="Average" stat={getAvarage(goodC, neutralC, badC)} />
+          <StatisticLine text="Positive" stat={getPositivePerc(goodC, neutralC, badC)} />
+        </tbody>
+      </table>
     </>
   )
+}
+
+function TableTitleCol({title}) {
+  return (<th>{title}</th>);
 }
 
 function counterHandler(name, counter, setter) {
