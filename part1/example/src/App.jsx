@@ -62,6 +62,20 @@ function App() {
   //   return () => console.log('Azione eseguita:', label)
   // }
 
+  // --- STATO DERIVATO (DERIVED STATE) ---
+  // Valori calcolati direttamente durante il render a partire dallo stato esistente:
+  // NON serve un useState separato per il totale o le percentuali, perché si aggiornano
+  // automaticamente ad ogni re-render evitando stati duplicati o disallineati.
+  const totalClicks = clicks.left + clicks.right
+
+  // Funzione pura con guard clause (controllo iniziale per evitare divisioni per zero),
+  // confronto stretto (===) e template literal (`...`) per formattare la stringa.
+  const formatLeftShare = (left, total) => {
+    if (total === 0) return '0%'
+    const percentage = Math.round((left / total) * 100)
+    return `${percentage}%`
+  }
+
   return (
     // Fragment (<>...</>): raggruppa elementi JSX senza introdurre nodi extra nel DOM.
     <>
@@ -75,23 +89,47 @@ function App() {
 
         <h2>Stato ed Eventi</h2>
         <p>Contatore saluti: {counter}</p>
-        <button onClick={handleCounter}>+1 Saluto</button>{' '}
+        {/* Passaggio di event handler come props a un componente figlio riutilizzabile (ActionButton) */}
+        <ActionButton onClick={handleCounter} label="+1 Saluto" />{' '}
         {/* makeCounterSetter(0) ritorna la funzione () => setCounter(0) da eseguire al click */}
-        <button onClick={makeCounterSetter(0)}>Reset</button>{' '}
-        <button onClick={makeCounterSetter(10)}>Imposta a 10</button>
+        <ActionButton onClick={makeCounterSetter(0)} label="Reset" />{' '}
+        <ActionButton onClick={makeCounterSetter(10)} label="Imposta a 10" />
 
         <p>
-          Left: {clicks.left} <button onClick={handleLeftClick}>Click Left</button>{' '}
-          Right: {clicks.right} <button onClick={handleRightClick}>Click Right</button>
+          Left: {clicks.left} <ActionButton onClick={handleLeftClick} label="Click Left" />{' '}
+          Right: {clicks.right} <ActionButton onClick={handleRightClick} label="Click Right" />
         </p>
 
-        {/* .join(' ') trasforma l'array di stringhe in una stringa leggibile separata da spazi */}
-        <p>Storico click: {allClicks.join(' ')}</p>
+        {/* Dati derivati calcolati al render da clicks */}
+        <p>
+          Totale click: {totalClicks} — Quota Left: {formatLeftShare(clicks.left, totalClicks)}
+        </p>
+
+        {/* Conditional rendering incapsulato in un componente dedicato */}
+        <ClickHistory allClicks={allClicks} />
 
         <Footer author={greetingApp.author} />
       </div>
     </>
   )
+}
+
+// Conditional rendering: il componente decide cosa mostrare in base ai dati ricevuti.
+// Con un early return (`if (...) return ...`), se non ci sono ancora eventi evitiamo
+// di renderizzare una riga vuota o statistiche poco significative.
+function ClickHistory({ allClicks }) {
+  if (allClicks.length === 0) {
+    return <p>Storico click: premi Left o Right per iniziare.</p>
+  }
+
+  // .join(' ') trasforma l'array di stringhe in una stringa leggibile separata da spazi
+  return <p>Storico click: {allClicks.join(' ')}</p>
+}
+
+// Componente bottone riutilizzabile: riceve l'event handler tramite prop (onClick)
+// e lo passa direttamente al <button> nativo come riferimento, senza invocarlo.
+function ActionButton({ onClick, label }) {
+  return <button onClick={onClick}>{label}</button>
 }
 
 // Props destructuring nei parametri ({ title }): evita di ripetere props.title.
@@ -136,10 +174,32 @@ function Stats({ friends }) {
     .map((friend) => friend.yearsKnown)
     .reduce((sum, years) => sum + years, 0)
 
+  // Quando un componente figlio (StatRow) restituisce un <tr>, il genitore deve sempre
+  // racchiuderlo in <table> e <tbody> (o <thead>): mettere <tr> direttamente dentro <table>
+  // genera un warning di React per struttura HTML non valida.
   return (
-    <p>
-      Totale amici: {friends.length} — Anni complessivi di amicizia: {totalYears}
-    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Metrica</th>
+          <th>Valore</th>
+        </tr>
+      </thead>
+      <tbody>
+        <StatRow label="Totale amici" value={friends.length} />
+        <StatRow label="Anni complessivi di amicizia" value={totalYears} />
+      </tbody>
+    </table>
+  )
+}
+
+// Componente riga di tabella: incapsula <tr> e <td> lasciando <table>/<tbody> al genitore.
+function StatRow({ label, value }) {
+  return (
+    <tr>
+      <td>{label}</td>
+      <td>{value}</td>
+    </tr>
   )
 }
 
