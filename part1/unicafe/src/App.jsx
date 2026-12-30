@@ -24,7 +24,7 @@ function Button({name, onClick}) {
   return (<button onClick={onClick}>{name}</button>);
 }
 
-function DisplayStats({text, stat}) {
+function StatisticLine({text, stat}) {
   return (
     <div>
       <p>{text}: {stat}</p>
@@ -47,12 +47,12 @@ function Statistics({goodC, neutralC, badC}) {
   return (
     <>
       <Title text="Statistics"/>
-      <DisplayStats text="Good" stat={goodC} />
-      <DisplayStats text="Neutral" stat={neutralC} />
-      <DisplayStats text="Bad" stat={badC} />
-      <DisplayStats text="All" stat={t} />
-      <DisplayStats text="Average" stat={getAvarage(goodC, neutralC, badC)} />
-      <DisplayStats text="Positive" stat={getPositivePerc(goodC, neutralC, badC)} />
+      <StatisticLine text="Good" stat={goodC} />
+      <StatisticLine text="Neutral" stat={neutralC} />
+      <StatisticLine text="Bad" stat={badC} />
+      <StatisticLine text="All" stat={t} />
+      <StatisticLine text="Average" stat={getAvarage(goodC, neutralC, badC)} />
+      <StatisticLine text="Positive" stat={getPositivePerc(goodC, neutralC, badC)} />
     </>
   )
 }
