@@ -15,6 +15,9 @@ function App() {
       <DisplayStats text="Good" stat={goodCounter} />
       <DisplayStats text="Neutral" stat={neutralCounter} />
       <DisplayStats text="Bad" stat={badCounter} />
+      <DisplayStats text="All" stat={goodCounter+neutralCounter+badCounter} />
+      <DisplayStats text="Average" stat={getAvarage(goodCounter, neutralCounter, badCounter)} />
+      <DisplayStats text="Positive" stat={getPositivePerc(goodCounter, neutralCounter, badCounter)} />
     </>
   )
 }
@@ -40,6 +43,28 @@ function counterHandler(name, counter, setter) {
   const nv = counter+1;
   setter(nv);
   console.log("Post " + name + ": ", nv);
+}
+
+function getAvarage(goodC, neutralC, badC) {
+  if (getTotalCount(goodC, neutralC, badC) == 0)
+    return 0;
+
+  const t = getTotalCount(goodC, neutralC, badC);
+
+  return (goodC - badC) / t;
+}
+
+function getPositivePerc(goodC, neutralC, badC) {
+  if (getTotalCount(goodC, neutralC, badC) == 0)
+    return "0%";
+
+  const t = getTotalCount(goodC, neutralC, badC);
+
+  return `${goodC / t * 100}%`;
+}
+
+function getTotalCount(goodC, neutralC, badC) {
+  return goodC + neutralC + badC;
 }
 
 export default App
