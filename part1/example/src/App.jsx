@@ -102,6 +102,25 @@ function App() {
     return `${percentage}%`
   }
 
+  // Ricerca dell'indice con il valore massimo in un array senza mutarlo (.forEach):
+  // restituisce -1 se nessun elemento ha ancora ricevuto voti.
+  const getTopFriendIndex = (votes) => {
+    let maxVotes = 0
+    let topIndex = -1
+    votes.forEach((v, i) => {
+      if (v > maxVotes) {
+        maxVotes = v
+        topIndex = i
+      }
+    })
+    return topIndex
+  }
+
+  const topFriendIndex = getTopFriendIndex(friendVotes)
+  const topFriendName =
+    topFriendIndex !== -1 ? greetingApp.friends[topFriendIndex].name : 'Nessuno ancora votato'
+  const topFriendVotes = topFriendIndex !== -1 ? friendVotes[topFriendIndex] : 0
+
   return (
     // Fragment (<>...</>): raggruppa elementi JSX senza introdurre nodi extra nel DOM.
     <>
@@ -142,6 +161,13 @@ function App() {
           <ActionButton onClick={handleRandomFriend} label="Estrai amico casuale" />
         </p>
 
+        {/* Valore derivato calcolato con .forEach + componente con prop di default (isShow = true) */}
+        <OptionalMessage text={`Amico più votato: ${topFriendName}`} />
+        <OptionalMessage
+          isShow={topFriendIndex !== -1}
+          text={`Voti ricevuti dal primo in classifica: ${topFriendVotes}`}
+        />
+
         <Footer author={greetingApp.author} />
       </div>
     </>
@@ -164,6 +190,15 @@ function ClickHistory({ allClicks }) {
 // e lo passa direttamente al <button> nativo come riferimento, senza invocarlo.
 function ActionButton({ onClick, label }) {
   return <button onClick={onClick}>{label}</button>
+}
+
+// Prop con valore di default (isShow = true) e conditional rendering con `return null`:
+// in React restituire `null` indica esplicitamente di non renderizzare alcun nodo nel DOM.
+function OptionalMessage({ text, isShow = true }) {
+  if (!isShow) {
+    return null
+  }
+  return <p>{text}</p>
 }
 
 // Props destructuring nei parametri ({ title }): evita di ripetere props.title.
