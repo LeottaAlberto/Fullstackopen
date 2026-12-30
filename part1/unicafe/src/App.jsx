@@ -34,13 +34,23 @@ function DisplayStats({text, stat}) {
 
 function Statistics({goodC, neutralC, badC}) {
 
+  const t = getTotalCount(goodC, neutralC, badC);
+
+  if(t == 0) {
+    return (<>
+    <Title text="Statistics"/>
+    <p>No Feedback given</p></>
+    );
+
+  }
+
   return (
     <>
       <Title text="Statistics"/>
       <DisplayStats text="Good" stat={goodC} />
       <DisplayStats text="Neutral" stat={neutralC} />
       <DisplayStats text="Bad" stat={badC} />
-      <DisplayStats text="All" stat={goodC+neutralC+badC} />
+      <DisplayStats text="All" stat={t} />
       <DisplayStats text="Average" stat={getAvarage(goodC, neutralC, badC)} />
       <DisplayStats text="Positive" stat={getPositivePerc(goodC, neutralC, badC)} />
     </>
