@@ -1,5 +1,5 @@
 import Content from "./Content";
-import Header from "./Header";
+import SubHeader from "./SubHeader";
 
 function Course({course}) {
     
@@ -8,7 +8,7 @@ function Course({course}) {
 
     return (
         <>
-            <Header title={course.name}/>
+            <SubHeader title={course.name}/>
             <Content parts={parts}/>
             <p><strong>Total of {totalExs} exercises</strong></p>
         </>
